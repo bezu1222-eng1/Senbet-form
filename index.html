@@ -1,0 +1,2451 @@
+```html
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የወጣት ሰንበት ትምህርት ቤት አባላት ቅፅ (ፎርም) — ጎባ ደብረ ሰላም ቅዱስ ዑራኤል</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #142842;
+      --primary-light: #eef4fb;
+      --accent: #b8860b;
+      --accent-soft: #fdf8e8;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --text-muted: #5b6472;
+      --border: #d5dce6;
+      --error: #c62828;
+      --error-bg: #fef2f2;
+      --error-border: #f5b7b1;
+      --success: #1b7a43;
+      --success-bg: #eefaf3;
+      --radius: 12px;
+      --shadow: 0 10px 28px rgba(20, 40, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Nyala", "Abyssinica SIL", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #eef3f8 0%, #f8f9fb 55%, #f5efe0 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Language Switcher Bar */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-bar-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .lang-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+    }
+
+    /* Official Header */
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 24px 24px;
+      box-shadow: var(--shadow);
+      border-bottom: 5px solid var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .blessing-line {
+      text-align: center;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 700;
+      color: #f6e3a8;
+      letter-spacing: 0.3px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(246, 227, 168, 0.28);
+    }
+
+    .header-cols {
+      display: grid;
+      grid-template-columns: 1.2fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .header-cols {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .header-left {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    @media (max-width: 720px) {
+      .header-right {
+        text-align: center;
+      }
+    }
+
+    .seal-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #f6e3a8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .header-title-bar {
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .header-title-bar h1 {
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .header-title-bar p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 4px;
+    }
+
+    /* Main Grid Layout */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    /* Error Summary Banner */
+    .error-banner {
+      display: none;
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      border-left: 5px solid var(--error);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .error-banner.visible {
+      display: block;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .error-banner-title {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .error-banner ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .error-banner button.error-jump {
+      background: none;
+      border: none;
+      color: #8f1d1d;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      text-decoration: underline;
+      transition: background 0.15s;
+    }
+
+    .error-banner button.error-jump:hover {
+      background: rgba(198, 40, 40, 0.08);
+    }
+
+    /* Photo Upload Row */
+    .photo-upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-box {
+      width: 82px;
+      height: 98px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Signature Photo Upload */
+    .photo-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mini-btn.danger {
+      color: #991b1b;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .mini-btn.danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Signature Canvas Pad */
+    .sig-pad-wrap {
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group.has-error .sig-pad-wrap {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .form-group.is-valid .sig-pad-wrap {
+      border-color: var(--success);
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 6px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .sig-pad-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sig-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sig-upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fbfcfe;
+    }
+
+    .form-group.has-error .sig-upload-box {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .form-group.is-valid .sig-upload-box {
+      border-color: var(--success);
+      background: #fbfefc;
+    }
+
+    .sig-preview-wrap {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .sig-preview-wrap.visible {
+      display: flex;
+    }
+
+    .sig-preview-wrap img {
+      max-height: 48px;
+      max-width: 160px;
+      object-fit: contain;
+    }
+
+    .sig-clear-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Form Sections */
+    .section-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 8px;
+      margin: 24px 0 14px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row,
+      .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fbfcfe;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .form-group.has-error input:focus,
+    .form-group.has-error select:focus {
+      box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.16);
+    }
+
+    .form-group.is-valid input,
+    .form-group.is-valid select {
+      border-color: var(--success);
+      background: #fbfefc;
+    }
+
+    .field-error {
+      display: none;
+      color: var(--error);
+      font-size: 0.81rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .form-group.has-error .field-error {
+      display: block;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fbfcfe;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: all 0.15s;
+    }
+
+    .radio-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .radio-pill input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .form-group.has-error .radio-pill {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    /* Oath / Pledge Box */
+    .oath-box {
+      background: linear-gradient(135deg, #f8fafd 0%, #fdf8ea 100%);
+      border: 1px solid #e2d5b5;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 17px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #2c3543;
+      line-height: 1.7;
+    }
+
+    .oath-name-preview {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0 4px;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .consent-label:hover {
+      border-color: var(--primary);
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .form-group.has-error .consent-label {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .form-group.is-valid .consent-label {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .date-triple {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .date-triple {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      flex: 1;
+      min-width: 180px;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #edf1f7;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: #9a7009;
+    }
+
+    /* Live Summary Sidebar */
+    .summary-card {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      padding: 20px;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-header h2 {
+      font-size: 1.03rem;
+      color: var(--primary);
+    }
+
+    .progress-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .progress-pill.complete {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e6ebf2;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .summary-value {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .summary-value.empty {
+      color: #9aa5b4;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* Final Confirmation & Printable Official Sheet */
+    .confirmation-card {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #b7e4c7;
+      border-top: 5px solid var(--success);
+      padding: 28px 24px;
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .confirmation-card.visible {
+      display: block;
+    }
+
+    .success-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--success-bg);
+      border: 1px solid #b7e4c7;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 22px;
+    }
+
+    .success-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .print-photo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .print-photo-slot {
+      width: 92px;
+      height: 112px;
+      border: 1.5px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .print-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .final-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+
+    .final-box .lbl {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .final-box .val {
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .final-sig-img {
+      max-height: 54px;
+      max-width: 180px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 8px;
+      border-bottom: 1px solid #94a3b8;
+    }
+
+    .official-sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid #cbd5e1;
+    }
+
+    @media (max-width: 600px) {
+      .official-sign-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sign-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .sign-block h4 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-decoration: underline;
+    }
+
+    .sign-line {
+      margin-top: 10px;
+      color: #475569;
+    }
+
+    .notice-footer {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+
+    /* Live Camera Modal */
+    .camera-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .camera-modal.open {
+      display: flex;
+    }
+
+    .camera-modal-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .camera-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .camera-modal-header h3 {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .camera-video-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .camera-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-status {
+      font-size: 0.85rem;
+      color: var(--error);
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .camera-status.visible {
+      display: block;
+    }
+
+    .email-status-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    .email-status-box.sent {
+      background: var(--success-bg);
+      border-color: #b7e4c7;
+      color: var(--success);
+    }
+
+    .email-status-box.fallback {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    /* Service Departments Checkbox Grid */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 620px) {
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dept-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fbfcfe;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .dept-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .dept-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .dept-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+
+    .dept-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .form-group.has-error .dept-card {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card, .confirmation-card, .header-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Language Switcher -->
+    <div class="lang-bar no-print" role="group" aria-label="Language selection">
+      <span class="lang-bar-label" id="langBarLabel">ቋንቋ / Afaan / Language:</span>
+      <button type="button" class="lang-btn active" data-lang="am">አማርኛ</button>
+      <button type="button" class="lang-btn" data-lang="om">Afaan Oromoo</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+    </div>
+
+    <header class="header-card">
+      <div class="blessing-line" id="txtBlessing">በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ አሜን!!!</div>
+      <div class="header-cols">
+        <div class="header-left" id="txtHeaderLeft">
+          የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን<br />
+          በባሌ ሀገረ ስብከት ጎባ ወረዳ<br />
+          ደብረ ሰላም ቅዱስ ዑራኤል ቤተ ክርስቲያን
+        </div>
+        <div class="seal-badge" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f6e3a8" stroke-width="2" stroke-linecap="round">
+            <path d="M12 3v18M6 9h12M9 3h6M9 21h6M6 7v4M18 7v4" />
+          </svg>
+        </div>
+        <div class="header-right" id="txtHeaderRight">
+          <strong>መራሔ ብርሃናት ሰንበት ትምህርት ቤት</strong><br />
+          ጎባ ደብረ ሰላም ቅዱስ ዑራኤል
+        </div>
+      </div>
+      <div class="header-title-bar">
+        <h1 id="txtFormTitle">የወጣት ሰንበት ትምህርት ቤት አባላት ቅፅ (ፎርም)</h1>
+        <p id="txtRequiredNote">በኮከብ (<span style="color:#ffd2d2">*</span>) ምልክት የተደረገባቸው ሳጥኖች መሞላት ያለባቸው ናቸው።</p>
+      </div>
+    </header>
+
+    <!-- Main Form + Live Summary View -->
+    <div id="formView" class="layout-grid">
+      <main class="card">
+        <!-- Error Summary Box -->
+        <div id="errorBanner" class="error-banner" role="alert" aria-live="polite">
+          <div class="error-banner-title">
+            <span>⚠️</span>
+            <span id="txtErrorBannerTitle">እባክዎ የሚከተሉትን ስህተቶች ያስተካክሉ፦</span>
+          </div>
+          <ul id="errorBannerList"></ul>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <!-- Member Photo Optional Upload / Camera -->
+          <div class="photo-upload-row">
+            <div class="photo-preview-box" id="photoPreviewBox">
+              <span id="txtPhotoPlaceholder">ጉርድ ፎቶ<br />(አማራጭ)</span>
+            </div>
+            <div style="flex:1; min-width:200px;">
+              <label id="lblMemberPhoto">የአባሉ ጉርድ ፎቶ (ለሕትመት አማራጭ)</label>
+              <input type="file" id="memberPhoto" accept="image/*" class="hidden" />
+              <input type="file" id="memberPhotoCamera" accept="image/*" capture="user" class="hidden" />
+              <div class="photo-btn-row">
+                <button type="button" class="mini-btn" id="btnChoosePhoto">📁 ከፋይል ምረጥ</button>
+                <button type="button" class="mini-btn" id="btnTakePhoto">📷 በካሜራ አንሳ</button>
+                <button type="button" class="mini-btn danger hidden" id="btnClearPhoto">✕ አጥፋ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 1: Personal & Family Info -->
+          <div class="section-title">
+            <span class="section-badge">1</span>
+            <span id="sec1Title">የአባሉ የግልና የቤተሰብ መረጃ</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group" data-field="firstName">
+              <label for="firstName"><span id="lbl-firstName">የአባል ስም</span> <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="ስምዎን ያስገቡ" autocomplete="given-name" />
+              <div class="field-error" id="err-firstName"></div>
+            </div>
+
+            <div class="form-group" data-field="fatherName">
+              <label for="fatherName"><span id="lbl-fatherName">የአባት ስም</span> <span class="req">*</span></label>
+              <input type="text" id="fatherName" name="fatherName" placeholder="የአባት ስምዎን ያስገቡ" autocomplete="additional-name" />
+              <div class="field-error" id="err-fatherName"></div>
+            </div>
+
+            <div class="form-group" data-field="grandFatherName">
+              <label for="grandFatherName"><span id="lbl-grandFatherName">የአያት ስም</span> <span class="req">*</span></label>
+              <input type="text" id="grandFatherName" name="grandFatherName" placeholder="የአያት ስምዎን ያስገቡ" autocomplete="family-name" />
+              <div class="field-error" id="err-grandFatherName"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="baptismName">
+              <label for="baptismName"><span id="lbl-baptismName">ስመ ጥምቀት (የክርስትና ስም)</span> <span class="req">*</span></label>
+              <input type="text" id="baptismName" name="baptismName" placeholder="የክርስትና ስምዎን ያስገቡ" />
+              <div class="field-error" id="err-baptismName"></div>
+            </div>
+
+            <div class="form-group" data-field="motherName">
+              <label for="motherName"><span id="lbl-motherName">የእናት ሙሉ ስም</span> <span class="req">*</span></label>
+              <input type="text" id="motherName" name="motherName" placeholder="የእናት ሙሉ ስም ያስገቡ" />
+              <div class="field-error" id="err-motherName"></div>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group" data-field="birthPlace">
+              <label for="birthPlace"><span id="lbl-birthPlace">የትውልድ ቦታ</span> <span class="req">*</span></label>
+              <input type="text" id="birthPlace" name="birthPlace" placeholder="የትውልድ ቦታ ያስገቡ" />
+              <div class="field-error" id="err-birthPlace"></div>
+            </div>
+
+            <div class="form-group" data-field="age">
+              <label for="age"><span id="lbl-age">ዕድሜ</span> <span class="req">*</span></label>
+              <input type="number" id="age" name="age" min="5" max="110" placeholder="ዕድሜዎን ያስገቡ" />
+              <div class="field-error" id="err-age"></div>
+            </div>
+
+            <div class="form-group" data-field="gender">
+              <label><span id="lbl-gender">ጾታ</span> <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="gender" value="male" />
+                  <span id="opt-male">ወንድ</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="gender" value="female" />
+                  <span id="opt-female">ሴት</span>
+                </label>
+              </div>
+              <div class="field-error" id="err-gender"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="baptismPlace">
+              <label for="baptismPlace"><span id="lbl-baptismPlace">ክርስትና የተነሱበት ቦታ</span> <span class="req">*</span></label>
+              <input type="text" id="baptismPlace" name="baptismPlace" placeholder="ክርስትና የተነሱበትን ቦታ ያስገቡ" />
+              <div class="field-error" id="err-baptismPlace"></div>
+            </div>
+
+            <div class="form-group" data-field="confessorName">
+              <label for="confessorName"><span id="lbl-confessorName">የንስሐ አባት ስም</span> <span class="req">*</span></label>
+              <input type="text" id="confessorName" name="confessorName" placeholder="የንስሐ አባት ስም ያስገቡ" />
+              <div class="field-error" id="err-confessorName"></div>
+            </div>
+          </div>
+
+          <!-- Section 2: Address & Phone -->
+          <div class="section-title">
+            <span class="section-badge">2</span>
+            <span id="sec2Title">መኖሪያ አድራሻና ስልክ</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group" data-field="address">
+              <label for="address"><span id="lbl-address">መኖሪያ አድራሻ</span> <span class="req">*</span></label>
+              <input type="text" id="address" name="address" placeholder="መኖሪያ አድራሻዎን ያስገቡ" />
+              <div class="field-error" id="err-address"></div>
+            </div>
+
+            <div class="form-group" data-field="kebele">
+              <label for="kebele"><span id="lbl-kebele">ቀበሌ</span> <span class="req">*</span></label>
+              <input type="text" id="kebele" name="kebele" placeholder="ቀበሌ ያስገቡ" />
+              <div class="field-error" id="err-kebele"></div>
+            </div>
+
+            <div class="form-group" data-field="atbiya">
+              <label for="atbiya"><span id="lbl-atbiya">አጥቢያ</span> <span class="req">*</span></label>
+              <input type="text" id="atbiya" name="atbiya" placeholder="አጥቢያዎን ያስገቡ" />
+              <div class="field-error" id="err-atbiya"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="homePhone">
+              <label for="homePhone"><span id="lbl-homePhone">የቤት ስ.ቁ</span></label>
+              <input type="tel" id="homePhone" name="homePhone" placeholder="የቤት ስልክ ቁጥር (ካለ)" />
+              <div class="field-error" id="err-homePhone"></div>
+            </div>
+
+            <div class="form-group" data-field="mobilePhone">
+              <label for="mobilePhone"><span id="lbl-mobilePhone">ሞባይል</span> <span class="req">*</span></label>
+              <input type="tel" id="mobilePhone" name="mobilePhone" placeholder="09xxxxxxxx" autocomplete="tel" />
+              <div class="field-error" id="err-mobilePhone"></div>
+            </div>
+          </div>
+
+          <!-- Section 3: Education & Sunday School Service -->
+          <div class="section-title">
+            <span class="section-badge">3</span>
+            <span id="sec3Title">የትምህርት ደረጃ ሰርተፍኬትና የሰንበት ት/ቤት አገልግሎት</span>
+          </div>
+
+          <div class="form-group" data-field="educationLevel">
+            <label><span id="lbl-educationLevel">የትምህርት ደረጃ</span> <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-pill">
+                <input type="radio" name="educationLevel" value="highschool" />
+                <span id="opt-highschool">ሁለተኛ ደረጃ ተማሪ</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="educationLevel" value="diploma" />
+                <span id="opt-diploma">ዲፕሎማ</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="educationLevel" value="degree" />
+                <span id="opt-degree">ዲግሪ</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="educationLevel" value="masters" />
+                <span id="opt-masters">ማስተር</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="educationLevel" value="other" />
+                <span id="opt-other">ሌላ</span>
+              </label>
+            </div>
+            <div class="field-error" id="err-educationLevel"></div>
+          </div>
+
+          <div class="form-group" data-field="otherEducation">
+            <label for="otherEducation"><span id="lbl-otherEducation">ሌላ ካለ</span></label>
+            <input type="text" id="otherEducation" name="otherEducation" placeholder="ሌላ የትምህርት ደረጃ ካለ ይጥቀሱ" />
+            <div class="field-error" id="err-otherEducation"></div>
+          </div>
+
+          <div class="form-group" data-field="joinDate">
+            <label><span id="lbl-joinDate">ሰንበት ት/ቤት መሳተፍ የጀመሩበት ቀን፣ ወርና ዓመተ ምሕረት</span> <span class="req">*</span></label>
+            <div class="date-triple">
+              <input type="number" id="joinDay" name="joinDay" min="1" max="30" placeholder="ቀን (1-30)" />
+              <select id="joinMonth" name="joinMonth">
+                <option value="">-- ወር ይምረጡ --</option>
+                <option value="1">መስከረም</option>
+                <option value="2">ጥቅምት</option>
+                <option value="3">ኅዳር</option>
+                <option value="4">ታኅሣሥ</option>
+                <option value="5">ጥር</option>
+                <option value="6">የካቲት</option>
+                <option value="7">መጋቢት</option>
+                <option value="8">ሚያዝያ</option>
+                <option value="9">ግንቦት</option>
+                <option value="10">ሰኔ</option>
+                <option value="11">ሐምሌ</option>
+                <option value="12">ነሐሴ</option>
+                <option value="13">ጳጉሜን</option>
+              </select>
+              <input type="number" id="joinYear" name="joinYear" min="1950" max="2030" placeholder="ዓ.ም ያስገቡ" />
+            </div>
+            <div class="field-error" id="err-joinDate"></div>
+          </div>
+
+          <div class="form-group" data-field="serviceRole">
+            <label><span id="lbl-serviceRole">በሰንበት ትምህርት ቤት ውስጥ የሚያገለግሉበት / የሚገቡበት ዘርፍ (ከአንድ በላይ መምረጥ ይችላሉ)</span> <span class="req">*</span></label>
+            <div class="dept-grid" id="deptGrid">
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="education" />
+                <span>
+                  <span class="dept-title" id="deptTitle-education">ትምህርት ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-education">መንፈሳዊ ትምህርት፣ መጽሐፍ ቅዱስና የቤተ ክርስቲያን ታሪክ ማስተማርና መማር</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="choir" />
+                <span>
+                  <span class="dept-title" id="deptTitle-choir">መዝሙር ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-choir">በቅዳሴ፣ በንግሥና በልዩ ልዩ መንፈሳዊ በዓላት መዝሙር ማጥናትና ማቅረብ</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="evangelism" />
+                <span>
+                  <span class="dept-title" id="deptTitle-evangelism">ስብከተ ወንጌልና ሐዋርያዊ አገልግሎት</span>
+                  <span class="dept-desc" id="deptDesc-evangelism">የወንጌል ስብከት፣ የውይይት መርሐ ግብርና የምዕመናንን መንፈሳዊ ሕይወት ማጠናከር</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="charity" />
+                <span>
+                  <span class="dept-title" id="deptTitle-charity">ልማትና በጎ አድራጎት ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-charity">የተቸገሩ ወገኖችን መርዳት፣ የገቢ ማስገኛ ሥራዎችንና የልማት አገልግሎትን ማስተባበር</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="arts" />
+                <span>
+                  <span class="dept-title" id="deptTitle-arts">ኪነ ጥበብና ሥነ ጽሑፍ ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-arts">መንፈሳዊ ድራማ፣ ግጥም፣ መጣጥፍና የበዓላት መድረክ ዝግጅት</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="children" />
+                <span>
+                  <span class="dept-title" id="deptTitle-children">የሕፃናት ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-children">ሕፃናትን በሃይማኖት፣ በሥነ ምግባርና በመዝሙር ማሳደግና መንከባከብ</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="finance" />
+                <span>
+                  <span class="dept-title" id="deptTitle-finance">ንብረት፣ ፋይናንስና ጽሕፈት ቤት</span>
+                  <span class="dept-desc" id="deptDesc-finance">የሰንበት ት/ቤቱን ንብረት፣ መዛግብት፣ ገቢና ወጪ በታማኝነት ማስተዳደር</span>
+                </span>
+              </label>
+              <label class="dept-card">
+                <input type="checkbox" name="serviceDept" value="media" />
+                <span>
+                  <span class="dept-title" id="deptTitle-media">ግንኙነትና ሚዲያ ክፍል</span>
+                  <span class="dept-desc" id="deptDesc-media">መረጃዎችን ማሰራጨት፣ የድምፅና የምስል ቅጂና የውጭ ግንኙነት ሥራዎች</span>
+                </span>
+              </label>
+            </div>
+            <div class="field-error" id="err-serviceRole"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="serviceRoleNote">
+              <label for="serviceRoleNote"><span id="lbl-serviceRoleNote">ተጨማሪ የአገልግሎት ድርሻ / ማብራሪያ (አማራጭ)</span></label>
+              <input type="text" id="serviceRoleNote" name="serviceRoleNote" placeholder="ተጨማሪ ድርሻ ካለዎት ይጥቀሱ" />
+            </div>
+
+            <div class="form-group" data-field="maritalStatus">
+              <label><span id="lbl-maritalStatus">የትዳር ሁኔታ</span> <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="maritalStatus" value="married" />
+                  <span id="opt-married">ያገባ</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="maritalStatus" value="single" />
+                  <span id="opt-single">ያላገባ</span>
+                </label>
+              </div>
+              <div class="field-error" id="err-maritalStatus"></div>
+            </div>
+          </div>
+
+          <!-- Section 4: Member Oath & Signature Photo -->
+          <div class="section-title">
+            <span class="section-badge">4</span>
+            <span id="sec4Title">የአባሉ ቃል ኪዳንና ፊርማ</span>
+          </div>
+
+          <div class="oath-box" id="oathBoxMember"></div>
+
+          <div class="form-group" data-field="acceptedRules">
+            <label class="consent-label" for="acceptedRules">
+              <input type="checkbox" id="acceptedRules" name="acceptedRules" />
+              <span id="lbl-acceptedRules">ከላይ የተገለጸውን የሰንበት ት/ቤቱን ደንብና መመሪያ አንብቤ ተቀብያለሁ፤ ለማገልገልም አረጋግጣለሁ። <span class="req">*</span></span>
+            </label>
+            <div class="field-error" id="err-acceptedRules"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="memberSignPhoto">
+              <label><span id="lbl-memberSignPhoto">የአባሉ ፊርማ (በጣትዎ ወይም በማውስ ይፈርሙ)</span> <span class="req">*</span></label>
+              <div class="sig-pad-wrap">
+                <canvas id="memberSignCanvas" class="sig-canvas" width="420" height="120"></canvas>
+                <div class="sig-pad-tools">
+                  <span class="sig-hint" id="hintMemberSign">በነጩ ወረቀት ላይ ይፈርሙ</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <input type="file" id="memberSignPhoto" accept="image/*" class="hidden" />
+                    <button type="button" class="mini-btn" id="btnUploadMemberSign">🖼️ ፎቶ ስቀል</button>
+                    <button type="button" class="mini-btn danger" id="clearMemberSignBtn">አጽዳ</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-error" id="err-memberSignPhoto"></div>
+            </div>
+
+            <div class="form-group" data-field="memberSignDate">
+              <label for="memberSignDate"><span id="lbl-memberSignDate">ቀን</span> <span class="req">*</span></label>
+              <input type="date" id="memberSignDate" name="memberSignDate" />
+              <div class="field-error" id="err-memberSignDate"></div>
+            </div>
+          </div>
+
+          <!-- Section 5: Emergency Contact / Representative -->
+          <div class="section-title">
+            <span class="section-badge">5</span>
+            <span id="sec5Title">የአባሉ ተጠሪ ቤተሰብ መረጃ</span>
+          </div>
+
+          <!-- Representative / Family Photo Optional Upload / Camera -->
+          <div class="photo-upload-row">
+            <div class="photo-preview-box" id="repPhotoPreviewBox">
+              <span id="txtRepPhotoPlaceholder">የተጠሪ/ቤተሰብ<br />ፎቶ (አማራጭ)</span>
+            </div>
+            <div style="flex:1; min-width:200px;">
+              <label id="lblRepPhoto">የተጠሪ ወይም የቤተሰብ ፎቶ (ለሕትመት አማራጭ)</label>
+              <input type="file" id="repPhoto" accept="image/*" class="hidden" />
+              <input type="file" id="repPhotoCamera" accept="image/*" capture="user" class="hidden" />
+              <div class="photo-btn-row">
+                <button type="button" class="mini-btn" id="btnChooseRepPhoto">📁 ከፋይል ምረጥ</button>
+                <button type="button" class="mini-btn" id="btnTakeRepPhoto">📷 በካሜራ አንሳ</button>
+                <button type="button" class="mini-btn danger hidden" id="btnClearRepPhoto">✕ አጥፋ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="repName">
+              <label for="repName"><span id="lbl-repName">የአባሉ ተጠሪ ቤተሰብ ሙሉ ስም</span> <span class="req">*</span></label>
+              <input type="text" id="repName" name="repName" placeholder="የተጠሪ ቤተሰብ ስም ያስገቡ" />
+              <div class="field-error" id="err-repName"></div>
+            </div>
+
+            <div class="form-group" data-field="repGender">
+              <label><span id="lbl-repGender">የተጠሪ ጾታ</span> <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="repGender" value="male" />
+                  <span id="opt-repMale">ወንድ</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="repGender" value="female" />
+                  <span id="opt-repFemale">ሴት</span>
+                </label>
+              </div>
+              <div class="field-error" id="err-repGender"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="repAddress">
+              <label for="repAddress"><span id="lbl-repAddress">የተጠሪ አድራሻ</span> <span class="req">*</span></label>
+              <input type="text" id="repAddress" name="repAddress" placeholder="የተጠሪ አድራሻ ያስገቡ" />
+              <div class="field-error" id="err-repAddress"></div>
+            </div>
+
+            <div class="form-group" data-field="repKebele">
+              <label for="repKebele"><span id="lbl-repKebele">የተጠሪ ቀበሌ</span> <span class="req">*</span></label>
+              <input type="text" id="repKebele" name="repKebele" placeholder="ቀበሌ ያስገቡ" />
+              <div class="field-error" id="err-repKebele"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="repOccupation">
+              <label for="repOccupation"><span id="lbl-repOccupation">የስራ ዘርፍ</span> <span class="req">*</span></label>
+              <input type="text" id="repOccupation" name="repOccupation" placeholder="የስራ ዘርፍ ያስገቡ" />
+              <div class="field-error" id="err-repOccupation"></div>
+            </div>
+
+            <div class="form-group" data-field="repPhone">
+              <label for="repPhone"><span id="lbl-repPhone">የተጠሪ ስልክ ቁጥር</span> <span class="req">*</span></label>
+              <input type="tel" id="repPhone" name="repPhone" placeholder="09xxxxxxxx" />
+              <div class="field-error" id="err-repPhone"></div>
+            </div>
+          </div>
+
+          <div class="oath-box" id="oathBoxRep">
+            ❖ ከላይ ስሙ ለተጠቀሰው የሰንበት ት/ቤት አባል ተጠሪ መሆኔን በፊርማዬ አረጋግጣለሁ።
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" data-field="repSignPhoto">
+              <label><span id="lbl-repSignPhoto">የተጠሪ ፊርማ (በጣትዎ ወይም በማውስ ይፈርሙ)</span> <span class="req">*</span></label>
+              <div class="sig-pad-wrap">
+                <canvas id="repSignCanvas" class="sig-canvas" width="420" height="120"></canvas>
+                <div class="sig-pad-tools">
+                  <span class="sig-hint" id="hintRepSign">በነጩ ወረቀት ላይ ይፈርሙ</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <input type="file" id="repSignPhoto" accept="image/*" class="hidden" />
+                    <button type="button" class="mini-btn" id="btnUploadRepSign">🖼️ ፎቶ ስቀል</button>
+                    <button type="button" class="mini-btn danger" id="clearRepSignBtn">አጽዳ</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-error" id="err-repSignPhoto"></div>
+            </div>
+
+            <div class="form-group" data-field="repSignDate">
+              <label for="repSignDate"><span id="lbl-repSignDate">ቀን</span> <span class="req">*</span></label>
+              <input type="date" id="repSignDate" name="repSignDate" />
+              <div class="field-error" id="err-repSignDate"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">መዝግብ / አስገባ (Submit)</button>
+            <button type="button" class="btn btn-secondary" id="resetBtn">ፎርሙን አጽዳ</button>
+          </div>
+        </form>
+      </main>
+
+      <!-- Live Form Summary Sidebar -->
+      <aside class="summary-card" aria-label="Form Summary">
+        <div class="summary-header">
+          <h2 id="txtSummaryTitle">የፎርም ማጠቃለያ</h2>
+          <span id="completionPill" class="progress-pill">0 / 28</span>
+        </div>
+        <div class="summary-list">
+          <div class="summary-item"><span class="summary-label" id="sumLbl-fullName">ሙሉ ስም</span><span class="summary-value empty" id="sum-fullName"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-baptismName">ስመ ጥምቀት</span><span class="summary-value empty" id="sum-baptismName"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-motherName">የእናት ሙሉ ስም</span><span class="summary-value empty" id="sum-motherName"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-birthAge">የትውልድ ቦታ / ዕድሜ</span><span class="summary-value empty" id="sum-birthAge"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-gender">ጾታ</span><span class="summary-value empty" id="sum-gender"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-baptismPlace">ክርስትና ቦታ</span><span class="summary-value empty" id="sum-baptismPlace"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-confessorName">የንስሐ አባት</span><span class="summary-value empty" id="sum-confessorName"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-fullAddress">አድራሻ / ቀበሌ / አጥቢያ</span><span class="summary-value empty" id="sum-fullAddress"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-mobilePhone">ሞባይል</span><span class="summary-value empty" id="sum-mobilePhone"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-educationLevel">የትምህርት ደረጃ</span><span class="summary-value empty" id="sum-educationLevel"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-joinDate">የጀመሩበት ቀን</span><span class="summary-value empty" id="sum-joinDate"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-serviceRole">የአገልግሎት ድርሻ</span><span class="summary-value empty" id="sum-serviceRole"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-maritalStatus">የትዳር ሁኔታ</span><span class="summary-value empty" id="sum-maritalStatus"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-acceptedRules">የአባል ቃል ኪዳን</span><span class="summary-value empty" id="sum-acceptedRules"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-memberSignPhoto">የአባል ፊርማ ፎቶ</span><span class="summary-value empty" id="sum-memberSignPhoto"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-repName">ተጠሪ ቤተሰብ</span><span class="summary-value empty" id="sum-repName"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-repPhone">የተጠሪ ስልክ</span><span class="summary-value empty" id="sum-repPhone"></span></div>
+          <div class="summary-item"><span class="summary-label" id="sumLbl-repSignPhoto">የተጠሪ ፊርማ ፎቶ</span><span class="summary-value empty" id="sum-repSignPhoto"></span></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Final Confirmation & Printable Official Sheet -->
+    <section id="confirmationView" class="confirmation-card" aria-live="polite">
+      <div class="success-banner no-print">
+        <div class="success-icon">✓</div>
+        <div>
+          <h2 id="txtSuccessTitle" style="font-size:1.15rem; color:var(--success); margin-bottom:2px;">ምዝገባው በተሳካ ሁኔታ ተጠናቋል!</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            <span id="txtRefLabel">የመዝገብ መለያ ቁጥር፦</span> <strong id="regRefCode"></strong> |
+            <span id="txtRegDateLabel">የተመዘገበበት ቀን፦</span> <span id="regTimestamp"></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="email-status-box no-print" id="emailStatusBox">
+        <span id="emailStatusText">⏳ መረጃውን ወደ bezu1222@gmail.com በመላክ ላይ...</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" id="btnSendMailto">📧 በኢሜል መተግበሪያ ላክ</button>
+          <button type="button" class="mini-btn" id="btnCopySummary">📋 መረጃውን ቅዳ</button>
+        </div>
+      </div>
+
+      <div class="print-photo-row">
+        <div class="print-photo-slot" id="printPhotoLeft">ፎቶ</div>
+        <div style="text-align:center; flex:1; min-width:200px;">
+          <h3 id="txtPrintTitle" style="font-size:1.15rem; color:var(--primary);">የወጣት ሰንበት ትምህርት ቤት አባላት ቅፅ (ፎርም)</h3>
+          <p id="txtPrintSub" style="font-size:0.86rem; color:var(--text-muted);">ጎባ ደብረ ሰላም ቅዱስ ዑራኤል መራሔ ብርሃናት ሰንበት ትምህርት ቤት</p>
+        </div>
+        <div class="print-photo-slot" id="printPhotoRight">ፎቶ</div>
+      </div>
+
+      <div class="final-grid" id="finalSummaryGrid"></div>
+
+      <div class="oath-box" id="finalMemberOath"></div>
+      <div class="oath-box" id="finalRepOath"></div>
+
+      <div class="official-sign-grid">
+        <div class="sign-block">
+          <h4 id="txtVerifierTitle">ቅፁን መሞላቱን ያረጋገጠው</h4>
+          <div class="sign-line" id="txtSignName1">ስም :- ........................................</div>
+          <div class="sign-line" id="txtSignSig1">ፊርማ :- ......................................</div>
+          <div class="sign-line" id="txtSignDate1">ቀን :- .........................................</div>
+        </div>
+        <div class="sign-block">
+          <h4 id="txtAdminTitle">የደብሩ አስተዳዳሪ</h4>
+          <div class="sign-line" id="txtSignName2">ስም :- ........................................</div>
+          <div class="sign-line" id="txtSignSig2">ፊርማ :- ......................................</div>
+          <div class="sign-line" id="txtSignDate2">ቀን :- .........................................</div>
+        </div>
+      </div>
+
+      <div class="notice-footer" id="txtNoticeFooter">
+        ❖ ማሳሰቢያ፦ ይህ የአባላት ቅፅ /ፎርም/ የሚመለከታቸው አካላት ካልተፈረመበት እና የሰበካው ማህተም ካልታተመበት (ካልተመታበት) አያገለግልም ::
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-gold" id="printBtn">አትም (Print)</button>
+        <button type="button" class="btn btn-secondary" id="editBtn">መረጃውን አስተካክል</button>
+        <button type="button" class="btn btn-primary" id="newRegBtn">አዲስ አባል መዝግብ</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Live Camera Capture Modal -->
+  <div class="camera-modal no-print" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="camera-modal-card">
+      <div class="camera-modal-header">
+        <h3 id="cameraModalTitle">📷 በካሜራ ጉርድ ፎቶ አንሳ</h3>
+        <button type="button" class="mini-btn danger" id="btnCloseCamera">✕</button>
+      </div>
+      <div class="camera-video-wrap">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+      </div>
+      <div class="camera-status" id="cameraStatus"></div>
+      <div class="actions" style="margin-top:0;">
+        <button type="button" class="btn btn-primary" id="btnCaptureSnap">📸 ፎቶ አንሳ</button>
+        <button type="button" class="btn btn-secondary" id="btnFallbackFile">📁 ከፋይል ምረጥ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        am: {
+          blessing: "በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ አሜን!!!",
+          headerLeft: "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን<br />በባሌ ሀገረ ስብከት ጎባ ወረዳ<br />ደብረ ሰላም ቅዱስ ዑራኤል ቤተ ክርስቲያን",
+          headerRight: "<strong>መራሔ ብርሃናት ሰንበት ትምህርት ቤት</strong><br />ጎባ ደብረ ሰላም ቅዱስ ዑራኤል",
+          formTitle: "የወጣት ሰንበት ትምህርት ቤት አባላት ቅፅ (ፎርም)",
+          requiredNote: 'በኮከብ (<span style="color:#ffd2d2">*</span>) ምልክት የተደረገባቸው ሳጥኖች መሞላት ያለባቸው ናቸው።',
+          errorBannerTitle: "እባክዎ የሚከተሉትን ስህተቶች ያስተካክሉ፦",
+          photoPlaceholder: "ጉርድ ፎቶ<br />(አማራጭ)",
+          memberPhotoLabel: "የአባሉ ጉርድ ፎቶ (ለሕትመት አማራጭ)", repPhotoPlaceholder: "የተጠሪ/ቤተሰብ<br />ፎቶ (አማራጭ)", repPhotoLabel: "የተጠሪ ወይም የቤተሰብ ፎቶ (ለሕትመት አማራጭ)",
+          sec1: "የአባሉ የግልና የቤተሰብ መረጃ",
+          sec2: "መኖሪያ አድራሻና ስልክ",
+          sec3: "የትምህርት ደረጃ ሰርተፍኬትና የሰንበት ት/ቤት አገልግሎት",
+          sec4: "የአባሉ ቃል ኪዳንና ፊርማ",
+          sec5: "የአባሉ ተጠሪ ቤተሰብ መረጃ",
+          summaryTitle: "የፎርም ማጠቃለያ",
+          filledSuffix: "ተሞልቷል",
+          emptyText: "አልተሞላም",
+          emptySelect: "አልተመረጠም",
+          emptyCheck: "አልተረጋገጠም",
+          uploadedText: "ተፈርሟል ✓", choosePhoto: "📁 ከፋይል ምረጥ", takePhoto: "📷 በካሜራ አንሳ", clearPhoto: "✕ አጥፋ", sigHint: "በነጩ ወረቀት ላይ ይፈርሙ", uploadSigBtn: "🖼️ ፎቶ ስቀል", camTitle: "📷 በካሜራ ጉርድ ፎቶ አንሳ", camSnap: "📸 ፎቶ አንሳ", camErr: "ካሜራውን መክፈት አልተቻለም (ፈቃድ ወይም ካሜራ የለም)። ከፋይል መምረጥ ይችላሉ።", emailSending: "⏳ መረጃውን ወደ bezu1222@gmail.com በመላክ ላይ...", emailSent: "✅ መረጃው ወደ bezu1222@gmail.com በተሳካ ሁኔታ ተልኳል! (ለመጀመሪያ ጊዜ ከሆነ የማረጋገጫ ኢሜል ሊመጣ ይችላል)", emailFallback: "ℹ️ በቀጥታ መላክ አልተቻለም፤ ከጎን ባለው «በኢሜል መተግበሪያ ላክ» ቁልፍ ወደ bezu1222@gmail.com ይላኩ።", btnMailto: "📧 በኢሜል መተግበሪያ ላክ", btnCopy: "📋 መረጃውን ቅዳ", copied: "✅ ተቀድቷል!",
+          clearBtn: "አጥፋ",
+          submitBtn: "መዝግብ / አስገባ (Submit)",
+          resetBtn: "ፎርሙን አጽዳ",
+          printBtn: "አትም (Print)",
+          editBtn: "መረጃውን አስተካክል",
+          newRegBtn: "አዲስ አባል መዝግብ",
+          successTitle: "ምዝገባው በተሳካ ሁኔታ ተጠናቋል!",
+          refLabel: "የመዝገብ መለያ ቁጥር፦",
+          regDateLabel: "የተመዘገበበት ቀን፦",
+          printSub: "ጎባ ደብረ ሰላም ቅዱስ ዑራኤል መራሔ ብርሃናት ሰንበት ትምህርት ቤት",
+          verifierTitle: "ቅፁን መሞላቱን ያረጋገጠው",
+          adminTitle: "የደብሩ አስተዳዳሪ",
+          signName: "ስም :- ........................................",
+          signSig: "ፊርማ :- ......................................",
+          signDate: "ቀን :- .........................................",
+          noticeFooter: "❖ ማሳሰቢያ፦ ይህ የአባላት ቅፅ /ፎርም/ የሚመለከታቸው አካላት ካልተፈረመበት እና የሰበካው ማህተም ካልታተመበት (ካልተመታበት) አያገለግልም ::",
+          oathMember: (name) => `❖ እኔ <span class="oath-name-preview">${name || "[ስምዎ እዚህ ይገባል]"}</span> የደ/ሰ/ቅዱስ ዑራኤል መ/ብ/ሰ/ት/ቤት አባል የሆንኩኝ የሰንበት ት/ቤቱ ደንብ እና መመሪያ አክብሬ ከሰ/ት/ቤቱ ሥራ አስፈጻሚዎች እና ከአባላቱ ጋር በመተባበር በአንድነት በቅንነት በመተሳሰብ እስከ ፍፃሜ ድረስ ለማገልገል በፊርማዬ አረጋግጣለሁ።`,
+          oathRep: "❖ ከላይ ስሙ ለተጠቀሰው የሰንበት ት/ቤት አባል ተጠሪ መሆኔን በፊርማዬ አረጋግጣለሁ።",
+          acceptedText: "ተቀብያለሁ (ተረጋግጧል)",
+          acceptedRulesLabel: "ከላይ የተገለጸውን የሰንበት ት/ቤቱን ደንብና መመሪያ አንብቤ ተቀብያለሁ፤ ለማገልገልም አረጋግጣለሁ።",
+          depts: {
+            education: ["ትምህርት ክፍል", "መንፈሳዊ ትምህርት፣ መጽሐፍ ቅዱስና የቤተ ክርስቲያን ታሪክ ማስተማርና መማር"],
+            choir: ["መዝሙር ክፍል", "በቅዳሴ፣ በንግሥና በልዩ ልዩ መንፈሳዊ በዓላት መዝሙር ማጥናትና ማቅረብ"],
+            evangelism: ["ስብከተ ወንጌልና ሐዋርያዊ አገልግሎት", "የወንጌል ስብከት፣ የውይይት መርሐ ግብርና የምዕመናንን መንፈሳዊ ሕይወት ማጠናከር"],
+            charity: ["ልማትና በጎ አድራጎት ክፍል", "የተቸገሩ ወገኖችን መርዳት፣ የገቢ ማስገኛ ሥራዎችንና የልማት አገልግሎትን ማስተባበር"],
+            arts: ["ኪነ ጥበብና ሥነ ጽሑፍ ክፍል", "መንፈሳዊ ድራማ፣ ግጥም፣ መጣጥፍና የበዓላት መድረክ ዝግጅት"],
+            children: ["የሕፃናት ክፍል", "ሕፃናትን በሃይማኖት፣ በሥነ ምግባርና በመዝሙር ማሳደግና መንከባከብ"],
+            finance: ["ንብረት፣ ፋይናንስና ጽሕፈት ቤት", "የሰንበት ት/ቤቱን ንብረት፣ መዛግብት፣ ገቢና ወጪ በታማኝነት ማስተዳደር"],
+            media: ["ግንኙነትና ሚዲያ ክፍል", "መረጃዎችን ማሰራጨት፣ የድምፅና የምስል ቅጂና የውጭ ግንኙነት ሥራዎች"]
+          },
+          options: {
+            male: "ወንድ", female: "ሴት",
+            highschool: "ሁለተኛ ደረጃ ተማሪ", diploma: "ዲፕሎማ", degree: "ዲግሪ", masters: "ማስተር", other: "ሌላ",
+            married: "ያገባ", single: "ያላገባ"
+          },
+          months: ["መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"],
+          monthPlaceholder: "-- ወር ይምረጡ --",
+          dayPlaceholder: "ቀን (1-30)",
+          yearPlaceholder: "ዓ.ም ያስገቡ",
+          labels: {
+            firstName: "የአባል ስም", fatherName: "የአባት ስም", grandFatherName: "የአያት ስም", baptismName: "ስመ ጥምቀት (የክርስትና ስም)", motherName: "የእናት ሙሉ ስም",
+            birthPlace: "የትውልድ ቦታ", age: "ዕድሜ", gender: "ጾታ", baptismPlace: "ክርስትና የተነሱበት ቦታ", confessorName: "የንስሐ አባት ስም",
+            address: "መኖሪያ አድራሻ", kebele: "ቀበሌ", atbiya: "አጥቢያ", homePhone: "የቤት ስ.ቁ", mobilePhone: "ሞባይል",
+            educationLevel: "የትምህርት ደረጃ", otherEducation: "ሌላ ካለ", joinDate: "ሰንበት ት/ቤት መሳተፍ የጀመሩበት ቀን፣ ወርና ዓመተ ምሕረት",
+            serviceRole: "የአገልግሎት ዘርፍ", serviceRoleNote: "ተጨማሪ የአገልግሎት ድርሻ / ማብራሪያ (አማራጭ)", maritalStatus: "የትዳር ሁኔታ", acceptedRules: "የአባል ቃል ኪዳንና ደንብ መቀበል",
+            memberSignPhoto: "የአባሉ ፊርማ (በነጩ ቦታ ላይ ይፈርሙ)", memberSignDate: "ቀን",
+            repName: "የአባሉ ተጠሪ ቤተሰብ ሙሉ ስም", repGender: "የተጠሪ ጾታ", repAddress: "የተጠሪ አድራሻ", repKebele: "የተጠሪ ቀበሌ",
+            repOccupation: "የስራ ዘርፍ", repPhone: "የተጠሪ ስልክ ቁጥር", repSignPhoto: "የተጠሪ ፊርማ (በነጩ ቦታ ላይ ይፈርሙ)", repSignDate: "ቀን"
+          },
+          placeholders: {
+            firstName: "ስምዎን ያስገቡ", fatherName: "የአባት ስምዎን ያስገቡ", grandFatherName: "የአያት ስምዎን ያስገቡ", baptismName: "የክርስትና ስምዎን ያስገቡ", motherName: "የእናት ሙሉ ስም ያስገቡ",
+            birthPlace: "የትውልድ ቦታ ያስገቡ", age: "ዕድሜዎን ያስገቡ", baptismPlace: "ክርስትና የተነሱበትን ቦታ ያስገቡ", confessorName: "የንስሐ አባት ስም ያስገቡ",
+            address: "መኖሪያ አድራሻዎን ያስገቡ", kebele: "ቀበሌ ያስገቡ", atbiya: "አጥቢያዎን ያስገቡ", homePhone: "የቤት ስልክ ቁጥር (ካለ)",
+            mobilePhone: "09xxxxxxxx", otherEducation: "ሌላ የትምህርት ደረጃ ካለ ይጥቀሱ", serviceRoleNote: "ተጨማሪ ድርሻ ካለዎት ይጥቀሱ",
+            repName: "የተጠሪ ቤተሰብ ስም ያስገቡ", repAddress: "የተጠሪ አድራሻ ያስገቡ", repKebele: "ቀበሌ ያስገቡ",
+            repOccupation: "የስራ ዘርፍ ያስገቡ", repPhone: "09xxxxxxxx"
+          },
+          summaryLabels: {
+            fullName: "ሙሉ ስም", baptismName: "ስመ ጥምቀት", motherName: "የእናት ሙሉ ስም", birthAge: "የትውልድ ቦታ / ዕድሜ",
+            gender: "ጾታ", baptismPlace: "ክርስትና ቦታ", confessorName: "የንስሐ አባት", fullAddress: "አድራሻ / ቀበሌ / አጥቢያ",
+            mobilePhone: "ሞባይል", educationLevel: "የትምህርት ደረጃ", joinDate: "የጀመሩበት ቀን", serviceRole: "የአገልግሎት ድርሻ",
+            maritalStatus: "የትዳር ሁኔታ", acceptedRules: "የአባል ቃል ኪዳን", memberSignPhoto: "የአባል ፊርማ ፎቶ",
+            repName: "ተጠሪ ቤተሰብ", repPhone: "የተጠሪ ስልክ", repSignPhoto: "የተጠሪ ፊርማ ፎቶ"
+          },
+          errors: {
+            required: (lbl) => `እባክዎ ${lbl} ያስገቡ።`,
+            minLen: (lbl) => `${lbl} ቢያንስ 2 ፊደላት መሆን አለበት።`,
+            noDigitsOnly: (lbl) => `${lbl} በቁጥር ብቻ መጻፍ አይቻልም።`,
+            select: (lbl) => `እባክዎ ${lbl} ይምረጡ።`,
+            ageRange: "እባክዎ ትክክለኛ ዕድሜ ያስገቡ (ከ5 እስከ 110)።",
+            phone: "ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (ለምሳሌ 0912345678)።",
+            joinDateMissing: "እባክዎ የገቡበትን ቀን፣ ወር እና ዓመተ ምሕረት ሙሉ በሙሉ ያስገቡ።",
+            joinDayPagume: "ለጳጉሜን ወር ቀኑ ከ1 እስከ 6 መሆን አለበት።",
+            joinDayRange: "ቀኑ ከ1 እስከ 30 መሆን አለበት።",
+            joinYearRange: "እባክዎ ትክክለኛ ዓመተ ምሕረት ያስገቡ።",
+            rules: "እባክዎ የሰንበት ት/ቤቱን ደንብና መመሪያ መቀበልዎን ያረጋግጡ።",
+            signPhoto: (lbl) => `እባክዎ ${lbl} ይፈርሙ ወይም ፎቶ ያስገቡ።`
+          }
+        },
+        om: {
+          blessing: "Maqaa Abbaa, Kan Ilmaa fi Kan Afuura Qulqulluu Waaqa Tokko Ameen!!!",
+          headerLeft: "Mana Kiristaanaa Ortodoksii Tawaahidoo Itoophiyaa<br />Kutaalee Lallabaa Baalee Aanaa Goobbaa<br />Mana Kiristaanaa Qulqulluu Uraa'eel Dabra Salaam",
+          headerRight: "<strong>Mana Barumsaa Sanbataa Maraahee Birhaanaat</strong><br />Goobbaa Dabra Salaam Qulqulluu Uraa'eel",
+          formTitle: "Unka Galmee Miseensota Mana Barumsaa Sanbataa Dargaggootaa",
+          requiredNote: 'Saanduqoonni mallattoo (<span style="color:#ffd2d2">*</span>) qaban guutamuu qabu.',
+          errorBannerTitle: "Maaloo dogoggora armaan gadii sirreessaa:",
+          photoPlaceholder: "Suuraa<br />(Filannoo)",
+          memberPhotoLabel: "Suuraa Miseensaa (Maxxansaaf - Filannoo)", repPhotoPlaceholder: "Suuraa Maatii<br />(Filannoo)", repPhotoLabel: "Suuraa Maatii ykn Itti Gaafatamaa (Filannoo)",
+          sec1: "Odeeffannoo Dhuunfaa fi Maatii Miseensaa",
+          sec2: "Teessoo Jireenyaa fi Bilbila",
+          sec3: "Sadarkaa Barnootaa fi Tajaajila Mana Barumsaa Sanbataa",
+          sec4: "Waadaa fi Mallattoo Miseensaa",
+          sec5: "Odeeffannoo Maatii Itti Gaafatamaa Miseensaa",
+          summaryTitle: "Cuunfaa Unkaa",
+          filledSuffix: "guutameera",
+          emptyText: "Hin guutamne",
+          emptySelect: "Hin filatamne",
+          emptyCheck: "Hin mirkanoofne",
+          uploadedText: "Mallattaa'eera ✓", choosePhoto: "📁 Faayila Filadhu", takePhoto: "📷 Kaameraadhaan Kaasi", clearPhoto: "✕ Haqi", sigHint: "Waraqaa adii irratti mallatteessaa", uploadSigBtn: "🖼️ Suuraa Galchi", camTitle: "📷 Kaameraadhaan Suuraa Kaasi", camSnap: "📸 Suuraa Kaasi", camErr: "Kaameraan banamuu hin dandeenye. Maaloo faayila irraa filadhaa.", emailSending: "⏳ Odeeffannoo gara bezu1222@gmail.com ergaa jira...", emailSent: "✅ Odeeffannoon gara bezu1222@gmail.com ergameera!", emailFallback: "ℹ️ Kallattiin erguun hin danda'amne; qabduu 'Ergaa Imeeliidhaan Ergi' jedhuun gara bezu1222@gmail.com ergaa.", btnMailto: "📧 Imeeliidhaan Ergi", btnCopy: "📋 Odeeffannoo Garagalchi", copied: "✅ Garagalfameera!",
+          clearBtn: "Haqi",
+          submitBtn: "Galmeessi / Ergi (Submit)",
+          resetBtn: "Unka Qulqulleessi",
+          printBtn: "Maxxansi (Print)",
+          editBtn: "Odeeffannoo Sirreessi",
+          newRegBtn: "Miseensa Haaraa Galmeessi",
+          successTitle: "Galmeen milkaa'inaan xumurameera!",
+          refLabel: "Lakkoofsa Eenyummaa Galmee:",
+          regDateLabel: "Guyyaa Galmee:",
+          printSub: "Mana Barumsaa Sanbataa Maraahee Birhaanaat Goobbaa Dabra Salaam Qulqulluu Uraa'eel",
+          verifierTitle: "Kan Guutamuu Unkaa Mirkaneesse",
+          adminTitle: "Bulchaa Dabraa",
+          signName: "Maqaa :- ........................................",
+          signSig: "Mallattoo :- ...................................",
+          signDate: "Guyyaa :- ......................................",
+          noticeFooter: "❖ Hubachiisa: Unki miseensotaa kun qaamolee dhimmi ilaallatuun yoo hin mallattaa'inii fi chaappaan mana kiristaanaa yoo irra hin rukutamne hin tajaajilu.",
+          oathMember: (name) => `❖ Ani <span class="oath-name-preview">${name || "[Maqaan keessan asitti gala]"}</span> miseensa Mana Barumsaa Sanbataa D/S/Qulqulluu Uraa'eel M/B/S/T/B ta'e seeraa fi qajeelfama mana barumsaa sanbataa kabajuun hojii raawwachiiftotaa fi miseensota waliin tokkummaan, qulqullummaa fi wal-hubannoon hanga dhumaatti tajaajiluuf mallattoo kootiin nan mirkaneessa.`,
+          oathRep: "❖ Miseensa mana barumsaa sanbataa maqaan isaa armaan olitti eerameef itti gaafatamaa maatii ta'uu koo mallattoo kootiin nan mirkaneessa.",
+          acceptedText: "Fudhadheera (Mirkanoofne)",
+          acceptedRulesLabel: "Seeraa fi qajeelfama mana barumsaa sanbataa armaan olitti ibsame dubbisee fudhadheera; tajaajiluufis nan mirkaneessa.",
+          depts: {
+            education: ["Kutaa Barnootaa", "Barnoota afuuraa, Kitaaba Qulqulluu fi seenaa mana kiristaanaa barsiisuu fi barachuu"],
+            choir: ["Kutaa Faarfannaa", "Qiddaassee fi ayyaanota garaagaraa irratti faarfannaa qopheessuu fi dhiyeessuu"],
+            evangelism: ["Lallaba Wangeelaa", "Wangeela lallabuu, sagantaa marii fi jireenya afuuraa amantootaa cimsuu"],
+            charity: ["Misoomaa fi Tola Ooltummaa", "Namoota rakkatan gargaaruu, galii argamsiisuu fi hojii misoomaa qindeessuu"],
+            arts: ["Aartii fi Ogbarruu", "Diraamaa afuuraa, walaloo, barreeffamaa fi qophii waltajjii ayyaanotaa"],
+            children: ["Kutaa Daa'immanii", "Daa'imman amantaa, naamusa gaarii fi faarfannaan guddisuu fi kunuunsuu"],
+            finance: ["Qabeenya, Faayinaansii fi Waajjira", "Qabeenya, galmee, galii fi baasii mana barumsaa sanbataa amanamummaan bulchuu"],
+            media: ["Quunnamtii fi Miidiyaa", "Odeeffannoo tamsaasuu, waraabbii sagalee fi suuraa fi quunnamtii alaa"]
+          },
+          options: {
+            male: "Dhiira", female: "Dubara",
+            highschool: "Barataa Sadarkaa 2ffaa", diploma: "Diippiloomaa", degree: "Digirii", masters: "Maastarsii", other: "Kan biraa",
+            married: "Kan fuudhe / heerumte", single: "Kan hin fuune / hin heerumne"
+          },
+          months: ["Fulbaana","Onkoloolessa","Sadaasa","Muddee","Amajjii","Guraandhala","Bitootessa","Ebila","Caamsaa","Waxabajjii","Adoolessa","Hagayya","Qaammee"],
+          monthPlaceholder: "-- Ji'a Filadhaa --",
+          dayPlaceholder: "Guyyaa (1-30)",
+          yearPlaceholder: "Bara (A.L.I)",
+          labels: {
+            firstName: "Maqaa Miseensaa", fatherName: "Maqaa Abbaa", grandFatherName: "Maqaa Akaakayyuu", baptismName: "Maqaa Kiristinnaa", motherName: "Maqaa Guutuu Haadhaa",
+            birthPlace: "Iddoo Dhalootaa", age: "Umurii", gender: "Saala", baptismPlace: "Iddoo Kiristinnaa Itti Ka'an", confessorName: "Maqaa Abbaa Lubbuu (Nisaa)",
+            address: "Teessoo Jireenyaa", kebele: "Ganda", atbiya: "Atbiyaa", homePhone: "Bilbila Manaa", mobilePhone: "Moobaayilii",
+            educationLevel: "Sadarkaa Barnootaa", otherEducation: "Kan biraa yoo jiraate", joinDate: "Guyyaa, Ji'aa fi Bara Itti Seenan",
+            serviceRole: "Damee Tajaajilaa", serviceRoleNote: "Ibsa dabalataa yoo jiraate (Filannoo)", maritalStatus: "Haala Gaa'elaa", acceptedRules: "Waadaa fi Seera Fudhachuu",
+            memberSignPhoto: "Mallattoo Miseensaa (Iddoo adii irratti mallatteessaa)", memberSignDate: "Guyyaa",
+            repName: "Maqaa Guutuu Itti Gaafatamaa Maatii", repGender: "Saala Itti Gaafatamaa", repAddress: "Teessoo Itti Gaafatamaa", repKebele: "Ganda Itti Gaafatamaa",
+            repOccupation: "Gosa Hojii", repPhone: "Bilbila Itti Gaafatamaa", repSignPhoto: "Mallattoo Itti Gaafatamaa (Iddoo adii irratti mallatteessaa)", repSignDate: "Guyyaa"
+          },
+          placeholders: {
+            firstName: "Maqaa keessan galchaa", fatherName: "Maqaa abbaa keessanii galchaa", grandFatherName: "Maqaa akaakayyuu keessanii galchaa", baptismName: "Maqaa kiristinnaa keessan galchaa", motherName: "Maqaa guutuu haadhaa galchaa",
+            birthPlace: "Iddoo dhalootaa galchaa", age: "Umurii keessan galchaa", baptismPlace: "Iddoo kiristinnaa itti ka'an galchaa", confessorName: "Maqaa abbaa lubbuu galchaa",
+            address: "Teessoo jireenyaa galchaa", kebele: "Ganda galchaa", atbiya: "Atbiyaa galchaa", homePhone: "Bilbila manaa (yoo jiraate)",
+            mobilePhone: "09xxxxxxxx", otherEducation: "Sadarkaa barnootaa biraa yoo jiraate ibsaa", serviceRoleNote: "Gahee dabalataa yoo jiraate ibsaa",
+            repName: "Maqaa itti gaafatamaa maatii galchaa", repAddress: "Teessoo itti gaafatamaa galchaa", repKebele: "Ganda galchaa",
+            repOccupation: "Gosa hojii galchaa", repPhone: "09xxxxxxxx"
+          },
+          summaryLabels: {
+            fullName: "Maqaa Guutuu", baptismName: "Maqaa Kiristinnaa", motherName: "Maqaa Haadhaa", birthAge: "Dhaloota / Umurii",
+            gender: "Saala", baptismPlace: "Iddoo Kiristinnaa", confessorName: "Abbaa Lubbuu", fullAddress: "Teessoo / Ganda / Atbiyaa",
+            mobilePhone: "Moobaayilii", educationLevel: "Sadarkaa Barnootaa", joinDate: "Guyyaa Itti Seenan", serviceRole: "Gahee Tajaajilaa",
+            maritalStatus: "Haala Gaa'elaa", acceptedRules: "Waadaa Miseensaa", memberSignPhoto: "Suuraa Mallattoo Miseensaa",
+            repName: "Itti Gaafatamaa Maatii", repPhone: "Bilbila Itti Gaafatamaa", repSignPhoto: "Suuraa Mallattoo Itti Gaafatamaa"
+          },
+          errors: {
+            required: (lbl) => `Maaloo ${lbl} galchaa.`,
+            minLen: (lbl) => `${lbl} yoo xiqqaate qubee 2 qabaachuu qaba.`,
+            noDigitsOnly: (lbl) => `${lbl} lakkoofsa qofaan barraa'uu hin danda'u.`,
+            select: (lbl) => `Maaloo ${lbl} filadhaa.`,
+            ageRange: "Maaloo umurii sirrii galchaa (5 hanga 110).",
+            phone: "Lakkoofsa bilbila Itoophiyaa sirrii galchaa (fakkeenyaaf 0912345678).",
+            joinDateMissing: "Maaloo guyyaa, ji'aa fi bara itti seenan guutummaatti galchaa.",
+            joinDayPagume: "Ji'a Qaammeef guyyaan 1 hanga 6 ta'uu qaba.",
+            joinDayRange: "Guyyaan 1 hanga 30 ta'uu qaba.",
+            joinYearRange: "Maaloo bara sirrii galchaa.",
+            rules: "Maaloo seeraa fi qajeelfama mana barumsaa sanbataa fudhachuu keessan mirkaneessaa.",
+            signPhoto: (lbl) => `Maaloo ${lbl} mallatteessaa ykn suuraa galchaa.`
+          }
+        },
+        en: {
+          blessing: "In the Name of the Father, and of the Son, and of the Holy Spirit, One God. Amen!",
+          headerLeft: "Ethiopian Orthodox Tewahedo Church<br />Bale Diocese, Goba Woreda<br />Debre Selam Kidus Urael Church",
+          headerRight: "<strong>Merahe Birhanat Sunday School</strong><br />Goba Debre Selam Kidus Urael",
+          formTitle: "Youth Sunday School Member Registration Form",
+          requiredNote: 'Fields marked with (<span style="color:#ffd2d2">*</span>) are required.',
+          errorBannerTitle: "Please correct the following errors:",
+          photoPlaceholder: "Photo<br />(Optional)",
+          memberPhotoLabel: "Member Passport Photo (Optional for printing)", repPhotoPlaceholder: "Family/Rep<br />Photo (Opt.)", repPhotoLabel: "Family or Representative Photo (Optional for printing)",
+          sec1: "Personal & Family Information",
+          sec2: "Residential Address & Phone",
+          sec3: "Education Level & Sunday School Service",
+          sec4: "Member Pledge & Signature",
+          sec5: "Member Emergency Contact / Family Representative",
+          summaryTitle: "Form Summary",
+          filledSuffix: "completed",
+          emptyText: "Not filled",
+          emptySelect: "Not selected",
+          emptyCheck: "Not confirmed",
+          uploadedText: "Signed ✓", choosePhoto: "📁 Choose File", takePhoto: "📷 Take Photo", clearPhoto: "✕ Remove", sigHint: "Sign inside the white box", uploadSigBtn: "🖼️ Upload Photo", camTitle: "📷 Take Passport Photo", camSnap: "📸 Capture Photo", camErr: "Unable to open camera here. Please choose a photo from file.", emailSending: "⏳ Sending registration data to bezu1222@gmail.com...", emailSent: "✅ Registration data sent to bezu1222@gmail.com!", emailFallback: "ℹ️ Direct send unavailable; click 'Send via Email App' to send to bezu1222@gmail.com.", btnMailto: "📧 Send via Email App", btnCopy: "📋 Copy Summary", copied: "✅ Copied!",
+          clearBtn: "Remove",
+          submitBtn: "Submit Registration",
+          resetBtn: "Clear Form",
+          printBtn: "Print Form",
+          editBtn: "Edit Information",
+          newRegBtn: "Register New Member",
+          successTitle: "Registration completed successfully!",
+          refLabel: "Registration ID:",
+          regDateLabel: "Date:",
+          printSub: "Goba Debre Selam Kidus Urael Merahe Birhanat Sunday School",
+          verifierTitle: "Verified By (Form Checker)",
+          adminTitle: "Church Administrator",
+          signName: "Name: ........................................",
+          signSig: "Signature: ...................................",
+          signDate: "Date: ........................................",
+          noticeFooter: "❖ Notice: This membership form is not valid unless signed by the authorized officials and stamped with the parish seal.",
+          oathMember: (name) => `❖ I, <span class="oath-name-preview">${name || "[Your Name Here]"}</span>, being a member of D/S/Kidus Urael M/B Sunday School, hereby confirm with my signature to respect the rules and guidelines of the Sunday School and to serve faithfully in unity, sincerity, and mutual care alongside the executive committee and fellow members.`,
+          oathRep: "❖ I hereby confirm with my signature that I am the family representative/guarantor for the Sunday School member named above.",
+          acceptedText: "Accepted (Confirmed)",
+          acceptedRulesLabel: "I have read and accepted the Sunday School rules and guidelines above, and I commit to serve faithfully.",
+          depts: {
+            education: ["Education & Teaching", "Teaching and learning spiritual doctrine, Holy Bible, and Church history"],
+            choir: ["Choir & Hymns", "Rehearsing and chanting spiritual hymns during Liturgy and Church feasts"],
+            evangelism: ["Evangelism & Outreach", "Preaching the Gospel, organizing discussions, and strengthening faith"],
+            charity: ["Development & Charity", "Supporting those in need, fundraising, and coordinating community development"],
+            arts: ["Arts & Literature", "Spiritual drama, poetry, writing, and organizing holiday stage programs"],
+            children: ["Children's Ministry", "Nurturing children in Orthodox faith, Christian ethics, and hymns"],
+            finance: ["Property, Finance & Office", "Faithfully managing Sunday School assets, records, income, and expenses"],
+            media: ["Media & Public Relations", "Information sharing, audio/visual recording, and external relations"]
+          },
+          options: {
+            male: "Male", female: "Female",
+            highschool: "High School Student", diploma: "Diploma", degree: "Degree", masters: "Master's", other: "Other",
+            married: "Married", single: "Single"
+          },
+          months: ["Meskerem","Tikimt","Hidar","Tahsas","Tir","Yekatit","Megabit","Miazia","Ginbot","Sene","Hamle","Nehase","Pagume"],
+          monthPlaceholder: "-- Select Month --",
+          dayPlaceholder: "Day (1-30)",
+          yearPlaceholder: "Year (E.C.)",
+          labels: {
+            firstName: "First Name", fatherName: "Father's Name", grandFatherName: "Grandfather's Name", baptismName: "Baptismal Name", motherName: "Mother's Full Name",
+            birthPlace: "Place of Birth", age: "Age", gender: "Gender", baptismPlace: "Place of Baptism", confessorName: "Father Confessor's Name",
+            address: "Residential Address", kebele: "Kebele", atbiya: "Parish (Atbiya)", homePhone: "Home Phone", mobilePhone: "Mobile Phone",
+            educationLevel: "Education Level", otherEducation: "Other (if any)", joinDate: "Sunday School Joining Date (Day / Month / Year E.C.)",
+            serviceRole: "Service Department(s)", serviceRoleNote: "Additional Role / Note (Optional)", maritalStatus: "Marital Status", acceptedRules: "Member Pledge & Rules Acceptance",
+            memberSignPhoto: "Member Signature (Sign on white pad)", memberSignDate: "Date",
+            repName: "Representative Full Name", repGender: "Representative Gender", repAddress: "Representative Address", repKebele: "Representative Kebele",
+            repOccupation: "Occupation", repPhone: "Representative Phone", repSignPhoto: "Representative Signature (Sign on white pad)", repSignDate: "Date"
+          },
+          placeholders: {
+            firstName: "Enter your first name", fatherName: "Enter father's name", grandFatherName: "Enter grandfather's name", baptismName: "Enter baptismal name", motherName: "Enter mother's full name",
+            birthPlace: "Enter place of birth", age: "Enter age", baptismPlace: "Enter place of baptism", confessorName: "Enter father confessor's name",
+            address: "Enter residential address", kebele: "Enter Kebele", atbiya: "Enter Parish (Atbiya)", homePhone: "Home phone (optional)",
+            mobilePhone: "09xxxxxxxx", otherEducation: "Specify other education if any", serviceRoleNote: "Specify additional role if any",
+            repName: "Enter representative full name", repAddress: "Enter representative address", repKebele: "Enter Kebele",
+            repOccupation: "Enter occupation", repPhone: "09xxxxxxxx"
+          },
+          summaryLabels: {
+            fullName: "Full Name", baptismName: "Baptismal Name", motherName: "Mother's Name", birthAge: "Birthplace / Age",
+            gender: "Gender", baptismPlace: "Baptism Place", confessorName: "Father Confessor", fullAddress: "Address / Kebele / Parish",
+            mobilePhone: "Mobile", educationLevel: "Education", joinDate: "Joining Date", serviceRole: "Service Role",
+            maritalStatus: "Marital Status", acceptedRules: "Member Pledge", memberSignPhoto: "Member Signature Photo",
+            repName: "Representative", repPhone: "Rep. Phone", repSignPhoto: "Rep. Signature Photo"
+          },
+          errors: {
+            required: (lbl) => `Please enter ${lbl}.`,
+            minLen: (lbl) => `${lbl} must be at least 2 characters.`,
+            noDigitsOnly: (lbl) => `${lbl} cannot contain numbers only.`,
+            select: (lbl) => `Please select ${lbl}.`,
+            ageRange: "Please enter a valid age (5 to 110).",
+            phone: "Enter a valid Ethiopian phone number (e.g. 0912345678).",
+            joinDateMissing: "Please complete Day, Month, and Year of joining.",
+            joinDayPagume: "For Pagume, day must be between 1 and 6.",
+            joinDayRange: "Day must be between 1 and 30.",
+            joinYearRange: "Please enter a valid year.",
+            rules: "Please confirm that you accept the Sunday School rules.",
+            signPhoto: (lbl) => `Please sign or upload ${lbl}.`
+          }
+        }
+      };
+
+      let currentLang = "am";
+      let uploadedPhotoDataUrl = "";
+      let repPhotoDataUrl = "";
+      let memberSignDataUrl = "";
+      let repSignDataUrl = "";
+      let hasAttemptedSubmit = false;
+
+      const form = document.getElementById("registrationForm");
+      const formView = document.getElementById("formView");
+      const confirmationView = document.getElementById("confirmationView");
+      const errorBanner = document.getElementById("errorBanner");
+      const errorBannerList = document.getElementById("errorBannerList");
+      const completionPill = document.getElementById("completionPill");
+      const resetBtn = document.getElementById("resetBtn");
+      const printBtn = document.getElementById("printBtn");
+      const editBtn = document.getElementById("editBtn");
+      const newRegBtn = document.getElementById("newRegBtn");
+
+      const todayIso = new Date().toISOString().split("T")[0];
+      document.getElementById("memberSignDate").value = todayIso;
+      document.getElementById("repSignDate").value = todayIso;
+
+      // Member Photo: Choose from file OR Take with Camera
+      const memberPhotoInput = document.getElementById("memberPhoto");
+      const memberPhotoCamera = document.getElementById("memberPhotoCamera");
+      const btnChoosePhoto = document.getElementById("btnChoosePhoto");
+      const btnTakePhoto = document.getElementById("btnTakePhoto");
+      const btnClearPhoto = document.getElementById("btnClearPhoto");
+
+      const cameraModal = document.getElementById("cameraModal");
+      const cameraVideo = document.getElementById("cameraVideo");
+      const cameraStatus = document.getElementById("cameraStatus");
+      const btnCloseCamera = document.getElementById("btnCloseCamera");
+      const btnCaptureSnap = document.getElementById("btnCaptureSnap");
+      const btnFallbackFile = document.getElementById("btnFallbackFile");
+      let activeStream = null;
+      let cameraTarget = "member";
+
+      function stopCameraStream() {
+        if (activeStream) {
+          activeStream.getTracks().forEach((tr) => tr.stop());
+          activeStream = null;
+        }
+        cameraVideo.srcObject = null;
+      }
+
+      function closeCameraModal() {
+        stopCameraStream();
+        cameraModal.classList.remove("open");
+        cameraStatus.classList.remove("visible");
+        cameraStatus.textContent = "";
+      }
+
+      const repPhotoInput = document.getElementById("repPhoto");
+      const repPhotoCamera = document.getElementById("repPhotoCamera");
+      const btnChooseRepPhoto = document.getElementById("btnChooseRepPhoto");
+      const btnTakeRepPhoto = document.getElementById("btnTakeRepPhoto");
+      const btnClearRepPhoto = document.getElementById("btnClearRepPhoto");
+
+      function handleRepPhotoFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          repPhotoDataUrl = ev.target.result || "";
+          if (repPhotoDataUrl) {
+            document.getElementById("repPhotoPreviewBox").innerHTML = `<img src="${repPhotoDataUrl}" alt="Rep Photo" />`;
+            btnClearRepPhoto.classList.remove("hidden");
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      repPhotoInput.addEventListener("change", (e) => handleRepPhotoFile(e.target.files && e.target.files[0]));
+      repPhotoCamera.addEventListener("change", (e) => handleRepPhotoFile(e.target.files && e.target.files[0]));
+      btnChooseRepPhoto.addEventListener("click", () => repPhotoInput.click());
+      btnClearRepPhoto.addEventListener("click", () => {
+        repPhotoDataUrl = "";
+        repPhotoInput.value = "";
+        repPhotoCamera.value = "";
+        document.getElementById("repPhotoPreviewBox").innerHTML = `<span>${i18n[currentLang].repPhotoPlaceholder}</span>`;
+        btnClearRepPhoto.classList.add("hidden");
+      });
+
+      btnChoosePhoto.addEventListener("click", () => memberPhotoInput.click());
+      btnFallbackFile.addEventListener("click", () => {
+        closeCameraModal();
+        if (cameraTarget === "rep") repPhotoCamera.click();
+        else memberPhotoCamera.click();
+      });
+      btnCloseCamera.addEventListener("click", closeCameraModal);
+
+      async function openCameraFor(target) {
+        cameraTarget = target;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (target === "rep") repPhotoCamera.click();
+          else memberPhotoCamera.click();
+          return;
+        }
+        cameraModal.classList.add("open");
+        cameraStatus.classList.remove("visible");
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+          cameraVideo.srcObject = activeStream;
+        } catch (err) {
+          cameraStatus.textContent = i18n[currentLang].camErr;
+          cameraStatus.classList.add("visible");
+        }
+      }
+
+      btnTakePhoto.addEventListener("click", () => openCameraFor("member"));
+      btnTakeRepPhoto.addEventListener("click", () => openCameraFor("rep"));
+
+      btnCaptureSnap.addEventListener("click", () => {
+        if (!activeStream || !cameraVideo.videoWidth) {
+          cameraStatus.textContent = i18n[currentLang].camErr;
+          cameraStatus.classList.add("visible");
+          return;
+        }
+        const snapCanvas = document.createElement("canvas");
+        snapCanvas.width = cameraVideo.videoWidth;
+        snapCanvas.height = cameraVideo.videoHeight;
+        snapCanvas.getContext("2d").drawImage(cameraVideo, 0, 0);
+        const snapUrl = snapCanvas.toDataURL("image/jpeg", 0.9);
+        if (cameraTarget === "rep") {
+          repPhotoDataUrl = snapUrl;
+          document.getElementById("repPhotoPreviewBox").innerHTML = `<img src="${repPhotoDataUrl}" alt="Rep Photo" />`;
+          btnClearRepPhoto.classList.remove("hidden");
+        } else {
+          uploadedPhotoDataUrl = snapUrl;
+          document.getElementById("photoPreviewBox").innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="Photo" />`;
+          btnClearPhoto.classList.remove("hidden");
+        }
+        closeCameraModal();
+      });
+
+      function handleMemberPhotoFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedPhotoDataUrl = ev.target.result || "";
+          if (uploadedPhotoDataUrl) {
+            document.getElementById("photoPreviewBox").innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="Photo" />`;
+            btnClearPhoto.classList.remove("hidden");
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      memberPhotoInput.addEventListener("change", (e) => handleMemberPhotoFile(e.target.files && e.target.files[0]));
+      memberPhotoCamera.addEventListener("change", (e) => handleMemberPhotoFile(e.target.files && e.target.files[0]));
+
+      btnClearPhoto.addEventListener("click", () => {
+        uploadedPhotoDataUrl = "";
+        memberPhotoInput.value = "";
+        memberPhotoCamera.value = "";
+        document.getElementById("photoPreviewBox").innerHTML = `<span>${i18n[currentLang].photoPlaceholder}</span>`;
+        btnClearPhoto.classList.add("hidden");
+        repPhotoDataUrl = "";
+        btnClearRepPhoto.classList.add("hidden");
+      });
+
+      // White Signature Canvas Pad + Optional Image Upload
+      function setupSigPad(canvasId, fileInputId, uploadBtnId, clearBtnId, fieldKey, setter) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+        const fileInput = document.getElementById(fileInputId);
+        const uploadBtn = document.getElementById(uploadBtnId);
+        const clearBtn = document.getElementById(clearBtnId);
+
+        let drawing = false;
+        let hasStrokes = false;
+
+        function resetCanvasBg() {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        resetCanvasBg();
+
+        function getPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          return {
+            x: (e.clientX - rect.left) * scaleX,
+            y: (e.clientY - rect.top) * scaleY
+          };
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          const p = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = "#142842";
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!drawing) return;
+          const p = getPos(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          hasStrokes = true;
+        });
+
+        function endStroke() {
+          if (!drawing) return;
+          drawing = false;
+          if (hasStrokes) {
+            setter(canvas.toDataURL("image/png"));
+            applyFieldState(fieldKey, validateField(fieldKey));
+            if (hasAttemptedSubmit) refreshErrorBanner();
+            updateLiveSummary();
+          }
+        }
+
+        canvas.addEventListener("pointerup", endStroke);
+        canvas.addEventListener("pointercancel", endStroke);
+
+        uploadBtn.addEventListener("click", () => fileInput.click());
+
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result || "";
+            if (!dataUrl) return;
+            const img = new Image();
+            img.onload = () => {
+              resetCanvasBg();
+              const ratio = Math.min(canvas.width / img.width, canvas.height / img.height);
+              const w = img.width * ratio;
+              const h = img.height * ratio;
+              ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+              hasStrokes = true;
+              setter(canvas.toDataURL("image/png"));
+              applyFieldState(fieldKey, validateField(fieldKey));
+              if (hasAttemptedSubmit) refreshErrorBanner();
+              updateLiveSummary();
+            };
+            img.src = dataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        clearBtn.addEventListener("click", () => {
+          resetCanvasBg();
+          hasStrokes = false;
+          fileInput.value = "";
+          setter("");
+          applyFieldState(fieldKey, hasAttemptedSubmit ? validateField(fieldKey) : "");
+          if (hasAttemptedSubmit) refreshErrorBanner();
+          updateLiveSummary();
+        });
+
+        return () => {
+          resetCanvasBg();
+          hasStrokes = false;
+          fileInput.value = "";
+        };
+      }
+
+      const resetMemberCanvas = setupSigPad("memberSignCanvas", "memberSignPhoto", "btnUploadMemberSign", "clearMemberSignBtn", "memberSignPhoto", (v) => { memberSignDataUrl = v; });
+      const resetRepCanvas = setupSigPad("repSignCanvas", "repSignPhoto", "btnUploadRepSign", "clearRepSignBtn", "repSignPhoto", (v) => { repSignDataUrl = v; });
+
+      const requiredFields = [
+        "firstName", "fatherName", "grandFatherName", "baptismName", "motherName",
+        "birthPlace", "age", "gender", "baptismPlace", "confessorName",
+        "address", "kebele", "atbiya", "mobilePhone", "educationLevel",
+        "joinDate", "serviceRole", "maritalStatus", "acceptedRules",
+        "memberSignPhoto", "memberSignDate",
+        "repName", "repGender", "repAddress", "repKebele",
+        "repOccupation", "repPhone", "repSignPhoto", "repSignDate"
+      ];
+
+      function getFieldValue(name) {
+        if (name === "gender" || name === "educationLevel" || name === "maritalStatus" || name === "repGender") {
+          const checked = form.querySelector(`input[name="${name}"]:checked`);
+          return checked ? checked.value.trim() : "";
+        }
+        if (name === "joinDate") {
+          const d = document.getElementById("joinDay").value.trim();
+          const mIdx = document.getElementById("joinMonth").value.trim();
+          const y = document.getElementById("joinYear").value.trim();
+          const mName = mIdx ? i18n[currentLang].months[parseInt(mIdx, 10) - 1] : "";
+          if (!d && !mName && !y) return "";
+          if (d && mName && y) return `${d} ${mName} ${y}`;
+          return [d, mName, y].filter(Boolean).join(" / ");
+        }
+        if (name === "acceptedRules") {
+          const cb = document.getElementById("acceptedRules");
+          return cb && cb.checked ? i18n[currentLang].acceptedText : "";
+        }
+        if (name === "serviceRole") {
+          const checked = Array.from(form.querySelectorAll('input[name="serviceDept"]:checked'));
+          const names = checked.map((cb) => i18n[currentLang].depts[cb.value][0]);
+          const note = document.getElementById("serviceRoleNote").value.trim();
+          if (note) names.push(note);
+          return names.join("፣ ");
+        }
+        if (name === "memberSignPhoto") return memberSignDataUrl ? i18n[currentLang].uploadedText : "";
+        if (name === "repSignPhoto") return repSignDataUrl ? i18n[currentLang].uploadedText : "";
+        const el = document.getElementById(name);
+        return el ? el.value.trim() : "";
+      }
+
+      function validateField(name) {
+        const t = i18n[currentLang];
+        const lbl = t.labels[name];
+        const val = getFieldValue(name);
+
+        const textOnlyNameFields = ["firstName", "fatherName", "grandFatherName", "baptismName", "motherName", "confessorName", "repName"];
+        if (textOnlyNameFields.includes(name)) {
+          if (!val) return t.errors.required(lbl);
+          if (val.length < 2) return t.errors.minLen(lbl);
+          if (/^\d+$/.test(val)) return t.errors.noDigitsOnly(lbl);
+          return "";
+        }
+
+        const generalTextFields = ["birthPlace", "baptismPlace", "address", "kebele", "atbiya", "repAddress", "repKebele", "repOccupation"];
+        if (name === "serviceRole") {
+          const checkedCount = form.querySelectorAll('input[name="serviceDept"]:checked').length;
+          return checkedCount > 0 ? "" : t.errors.select(lbl);
+        }
+        if (generalTextFields.includes(name)) {
+          return val ? "" : t.errors.required(lbl);
+        }
+
+        if (name === "age") {
+          if (!val) return t.errors.required(lbl);
+          const n = parseInt(val, 10);
+          if (Number.isNaN(n) || n < 5 || n > 110) return t.errors.ageRange;
+          return "";
+        }
+
+        if (["gender", "educationLevel", "maritalStatus", "repGender"].includes(name)) {
+          const firstRadio = form.querySelector(`input[name="${name}"]`);
+          if (firstRadio) {
+            firstRadio.scrollIntoView({ behavior: "smooth", block: "center" });
+            firstRadio.focus();
+          }
+          return;
+        }
+        if (name === "serviceRole") {
+          const firstCb = form.querySelector('input[name="serviceDept"]');
+          if (firstCb) {
+            firstCb.scrollIntoView({ behavior: "smooth", block: "center" });
+            firstCb.focus();
+          }
+          return;
+        }
+        if (false) {
+          return val ? "" : t.errors.select(lbl);
+        }
+
+        if (name === "mobilePhone" || name === "repPhone") {
+          if (!val) return t.errors.required(lbl);
+          const cleaned = val.replace(/[\s\-()]/g, "");
+          if (!/^(09|07|\+?2519|\+?2517)\d{8}$/.test(cleaned)) return t.errors.phone;
+          return "";
+        }
+
+        if (name === "joinDate") {
+          const d = parseInt(document.getElementById("joinDay").value, 10);
+          const mIdx = document.getElementById("joinMonth").value.trim();
+          const y = parseInt(document.getElementById("joinYear").value, 10);
+          if (!d || !mIdx || !y) return t.errors.joinDateMissing;
+          const maxDay = mIdx === "13" ? 6 : 30;
+          if (d < 1 || d > maxDay) return mIdx === "13" ? t.errors.joinDayPagume : t.errors.joinDayRange;
+          if (y < 1950 || y > 2030) return t.errors.joinYearRange;
+          return "";
+        }
+
+        if (name === "acceptedRules") {
+          return val ? "" : t.errors.rules;
+        }
+
+        if (name === "memberSignPhoto") {
+          return memberSignDataUrl ? "" : t.errors.signPhoto(lbl);
+        }
+
+        if (name === "repSignPhoto") {
+          return repSignDataUrl ? "" : t.errors.signPhoto(lbl);
+        }
+
+        if (name === "memberSignDate" || name === "repSignDate") {
+          return val ? "" : t.errors.select(lbl);
+        }
+
+        return "";
+      }
+
+      function applyFieldState(name, errorMsg) {
+        const group = form.querySelector(`.form-group[data-field="${name}"]`);
+        const errEl = document.getElementById(`err-${name}`);
+        if (!group || !errEl) return;
+
+        if (errorMsg) {
+          group.classList.add("has-error");
+          group.classList.remove("is-valid");
+          errEl.textContent = errorMsg;
+        } else {
+          group.classList.remove("has-error");
+          errEl.textContent = "";
+          if (getFieldValue(name)) group.classList.add("is-valid");
+          else group.classList.remove("is-valid");
+        }
+      }
+
+      function setSummaryText(id, text, emptyText) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (text) {
+          el.textContent = text;
+          el.classList.remove("empty");
+        } else {
+          el.textContent = emptyText;
+          el.classList.add("empty");
+        }
+      }
+
+      function updateLiveSummary() {
+        const t = i18n[currentLang];
+        const fullName = [getFieldValue("firstName"), getFieldValue("fatherName"), getFieldValue("grandFatherName")].filter(Boolean).join(" ");
+        document.getElementById("oathBoxMember").innerHTML = t.oathMember(fullName);
+
+        setSummaryText("sum-fullName", fullName, t.emptyText);
+        setSummaryText("sum-baptismName", getFieldValue("baptismName"), t.emptyText);
+        setSummaryText("sum-motherName", getFieldValue("motherName"), t.emptyText);
+
+        const birthAge = [getFieldValue("birthPlace"), getFieldValue("age")].filter(Boolean).join(" / ");
+        setSummaryText("sum-birthAge", birthAge, t.emptyText);
+        const gVal = getFieldValue("gender");
+        setSummaryText("su
